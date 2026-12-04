@@ -25,4 +25,4 @@ Data is local to the browser origin; clearing site data removes it. LocalStorage
 
 ## Repository status
 
-Source files are pending upload.
+The corrected source files are included in this repository. Authentication logic was tested in a simulated environment; full browser testing is still pending.

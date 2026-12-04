@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./_sdk/element_sdk.js"></script>
+  <script src="./_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto scrollbar-thin"><!-- Welcome/Login Screen -->
+   <div id="welcome-screen" class="min-h-full gradient-bg flex items-center justify-center p-6">
+    <div class="max-w-6xl w-full grid md:grid-cols-2 gap-8 items-center"><!-- Left Side - Hero -->
+     <div class="text-white space-y-6 split-left">
+      <div class="inline-block px-4 py-2 glass-effect rounded-full text-sm font-medium mb-4">
+       Educational banking simulation • Demo only
+      </div>
+      <h1 id="hero-title" class="text-5xl md:text-6xl font-bold leading-tight">Welcome to Digital Banking</h1>
+      <p id="hero-subtitle" class="text-xl text-white/90">Explore simulated banking accounts and transactions. Use fictional details only; no real money or bank accounts.</p>
+      <div class="flex gap-4 pt-4">
+       <div class="glass-effect rounded-xl p-4 flex-1">
+        <div class="text-3xl font-bold">
+         100%
+        </div>
+        <div class="text-sm text-white/80">
+         Secure
+        </div>
+       </div>
+       <div class="glass-effect rounded-xl p-4 flex-1">
+        <div class="text-3xl font-bold">
+         24/7
+        </div>
+        <div class="text-sm text-white/80">
+         Support
+        </div>
+       </div>
+       <div class="glass-effect rounded-xl p-4 flex-1">
+        <div class="text-3xl font-bold">
+         Fast
+        </div>
+        <div class="text-sm text-white/80">
+         Transfers
+        </div>
+       </div>
+      </div>
+     </div><!-- Right Side - Login/Register Form -->
+     <div class="bg-white rounded-3xl shadow-2xl p-8 split-right">
+      <div class="flex gap-2 mb-6 bg-gray-100 p-1 rounded-xl"><button id="login-tab-btn" class="flex-1 px-4 py-2 rounded-lg font-medium bg-white shadow-sm text-gray-900 transition-all" onclick="showAuthTab('login')"> Login </button> <button id="register-tab-btn" class="flex-1 px-4 py-2 rounded-lg font-medium text-gray-600 hover:text-gray-900 transition-all" onclick="showAuthTab('register')"> Register </button>
+      </div><!-- Login Form -->
+      <div id="login-form-container" class="animate-fade-in">
+       <h2 class="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+       <p class="text-gray-600 mb-6">Enter your credentials to access your account</p>
+       <form id="login-form" class="space-y-4">
+        <div><label for="login-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="login-email" required autocomplete="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="you@example.com">
+        </div>
+        <div><label for="login-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="login-password" required autocomplete="current-password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="••••••••">
+        </div><button type="submit" id="login-btn" class="w-full py-3 gradient-bg text-white font-semibold rounded-xl btn-3d flex items-center justify-center gap-2"> Sign In </button>
+       </form>
+      </div><!-- Register Form -->
+      <div id="register-form-container" class="hidden animate-fade-in">
+       <h2 class="text-2xl font-bold text-gray-900 mb-2">Create Account</h2>
+       <p class="text-gray-600 mb-6">Join us and start banking smarter</p>
+       <form id="register-form" class="space-y-4">
+        <div><label for="register-fullname" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label> <input type="text" id="register-fullname" required autocomplete="name" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="John Doe">
+        </div>
+        <div><label for="register-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="register-email" required autocomplete="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="you@example.com">
+        </div>
+        <div><label for="register-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label> <input type="tel" id="register-phone" required autocomplete="tel" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="+1 (555) 000-0000">
+        </div>
+        <div><label for="register-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <input type="password" id="register-password" required minlength="8" autocomplete="new-password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="••••••••">
+        </div><button type="submit" id="register-btn" class="w-full py-3 gradient-bg text-white font-semibold rounded-xl btn-3d flex items-center justify-center gap-2"> Create Account </button>
+       </form>
+      </div>
+     </div>
+    </div>
+   </div><!-- Main Dashboard (Hidden Initially) -->
+   <div id="dashboard-screen" class="hidden min-h-full bg-gray-50"><!-- Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+     <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+         </svg>
+        </div>
+        <div>
+         <h1 id="nav-bank-name" class="text-lg font-bold text-gray-900">Apna Bank</h1>
+         <p id="nav-tagline" class="text-xs text-gray-500">Your trusted financial partner</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4"><button onclick="showPage('dashboard')" class="nav-link px-4 py-2 text-gray-600 hover:text-blue-600 font-medium transition-colors"> Dashboard </button> <button onclick="showPage('about')" class="nav-link px-4 py-2 text-gray-600 hover:text-blue-600 font-medium transition-colors"> About </button> <button onclick="showPage('profile')" class="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">
+         <div id="user-avatar" class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-white text-sm font-bold">
+          U
+         </div><span id="nav-username" class="text-sm font-medium text-gray-900">User</span> </button>
+       </div>
+      </div>
+     </div>
+    </nav><!-- Dashboard Page -->
+    <div id="dashboard-page" class="page-content">
+     <main class="max-w-7xl mx-auto p-6"><!-- Welcome Banner -->
+      <div class="gradient-bg rounded-3xl p-8 mb-6 text-white animate-fade-in">
+       <h2 class="text-3xl font-bold mb-2">Welcome back, <span id="dashboard-username">User</span>! 👋</h2>
+       <p class="text-white/90">Here's your financial overview today</p>
+      </div><!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+       <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-3d">
+        <div class="flex items-center justify-between mb-3"><span class="text-gray-600 text-sm font-medium">Total Accounts</span>
+         <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center icon-3d">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          </svg>
+         </div>
+        </div>
+        <p id="total-accounts" class="text-3xl font-bold text-gray-900">0</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-3d">
+        <div class="flex items-center justify-between mb-3"><span class="text-gray-600 text-sm font-medium">Total Balance</span>
+         <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center icon-3d">
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+          </svg>
+         </div>
+        </div>
+        <p id="total-balance" class="text-3xl font-bold text-gray-900">₹0.00</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-3d">
+        <div class="flex items-center justify-between mb-3"><span class="text-gray-600 text-sm font-medium">Transactions</span>
+         <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center icon-3d">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+         </div>
+        </div>
+        <p id="total-transactions" class="text-3xl font-bold text-gray-900">0</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-3d">
+        <div class="flex items-center justify-between mb-3"><span class="text-gray-600 text-sm font-medium">This Month</span>
+         <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center icon-3d">
+          <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+         </div>
+        </div>
+        <p id="month-activity" class="text-3xl font-bold text-gray-900">₹0</p>
+       </div>
+      </div><!-- Quick Actions -->
+      <div class="grid md:grid-cols-3 gap-4 mb-6"><button onclick="showCreateAccountModal()" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 btn-3d text-left group slide-in-left">
+        <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center mb-4 pulse-3d">
+         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+         </svg>
+        </div><h3 class="font-semibold text-gray-900 mb-1">Create Account</h3><p class="text-sm text-gray-600">Open a new bank account</p></button> <button onclick="showTransactionModal()" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 btn-3d text-left group slide-in-left">
+        <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mb-4 pulse-3d">
+         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div><h3 class="font-semibold text-gray-900 mb-1">Make Transaction</h3><p class="text-sm text-gray-600">Deposit or withdraw funds</p></button> <button onclick="showTransferModal()" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 btn-3d text-left group slide-in-left">
+        <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-4 pulse-3d">
+         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+         </svg>
+        </div><h3 class="font-semibold text-gray-900 mb-1">Transfer Funds</h3><p class="text-sm text-gray-600">Move money between accounts</p></button>
+      </div><!-- Accounts & Transactions -->
+      <div class="grid md:grid-cols-2 gap-6"><!-- My Accounts -->
+       <div class="bg-white rounded-2xl shadow-sm border border-gray-100 card-3d slide-in-left">
+        <div class="p-6 border-b border-gray-100">
+         <h2 class="text-xl font-bold text-gray-900">My Accounts</h2>
+        </div>
+        <div id="accounts-list" class="divide-y divide-gray-100 max-h-96 overflow-auto scrollbar-thin">
+         <div class="p-8 text-center text-gray-400">
+          <svg class="w-16 h-16 mx-auto mb-3 opacity-50 bounce-3d" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          </svg>
+          <p>No accounts yet. Create your first one!</p>
+         </div>
+        </div>
+       </div><!-- Recent Transactions -->
+       <div class="bg-white rounded-2xl shadow-sm border border-gray-100 card-3d slide-in-right">
+        <div class="p-6 border-b border-gray-100">
+         <h2 class="text-xl font-bold text-gray-900">Recent Transactions</h2>
+        </div>
+        <div id="transactions-list" class="divide-y divide-gray-100 max-h-96 overflow-auto scrollbar-thin">
+         <div class="p-8 text-center text-gray-400">
+          <svg class="w-16 h-16 mx-auto mb-3 opacity-50 bounce-3d" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <p>No transactions yet</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </main>
+    </div><!-- About Page -->
+    <div id="about-page" class="page-content hidden">
+     <main class="min-h-full bg-gray-50">
+      <div class="gradient-bg text-white py-12">
+       <div class="max-w-5xl mx-auto px-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">About Apna Bank</h1>
+        <p class="text-xl text-white/90">Your trusted financial partner for secure and seamless banking</p>
+       </div>
+      </div>
+      <div class="max-w-5xl mx-auto px-6 py-12">
+       <div class="space-y-12">
+        <div>
+         <h2 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
+         <p class="text-gray-600 text-lg leading-relaxed">Apna Bank is committed to providing secure, innovative, and user-friendly banking solutions that empower individuals and businesses to achieve their financial goals. Our platform combines cutting-edge technology with personalized service to deliver excellence in every interaction.</p>
+        </div>
+
+        <!-- Bank Details -->
+        <div class="grid md:grid-cols-2 gap-8">
+         <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Bank Information</h3>
+          <div class="space-y-3 text-sm">
+           <div><span class="font-medium text-gray-700">Bank Name:</span> <span class="text-gray-600">Apna Bank Ltd.</span></div>
+           <div><span class="font-medium text-gray-700">Headquarters:</span> <span class="text-gray-600">Mumbai, India</span></div>
+           <div><span class="font-medium text-gray-700">Founded:</span> <span class="text-gray-600">2020</span></div>
+           <div><span class="font-medium text-gray-700">Registration No:</span> <span class="text-gray-600">AB-2020-001234</span></div>
+           <div><span class="font-medium text-gray-700">Branches:</span> <span class="text-gray-600">150+ across India</span></div>
+          </div>
+         </div>
+
+         <!-- Key Statistics -->
+         <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Key Statistics</h3>
+          <div class="space-y-3 text-sm">
+           <div><span class="font-medium text-gray-700">Total Customers:</span> <span class="text-gray-600">5+ Million</span></div>
+           <div><span class="font-medium text-gray-700">Total Assets:</span> <span class="text-gray-600">₹50,000+ Crores</span></div>
+           <div><span class="font-medium text-gray-700">Employees:</span> <span class="text-gray-600">10,000+</span></div>
+           <div><span class="font-medium text-gray-700">Digital Users:</span> <span class="text-gray-600">3+ Million</span></div>
+           <div><span class="font-medium text-gray-700">Customer Satisfaction:</span> <span class="text-gray-600">98.5%</span></div>
+          </div>
+         </div>
+        </div>
+
+        <!-- Management Team -->
+        <div>
+         <h2 class="text-2xl font-bold text-gray-900 mb-6">Management Team</h2>
+         <div class="grid md:grid-cols-3 gap-6">
+          <!-- CEO -->
+          <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+           <div class="h-32 bg-gradient-to-br from-blue-400 to-blue-600"></div>
+           <div class="p-4 text-center">
+            <img src="image.png" alt="Ajit Sir" class="w-20 h-20 rounded-full mx-auto -mt-10 mb-3 border-4 border-white object-cover">
+            <h3 class="font-bold text-gray-900 text-lg">Ajit Sir</h3>
+            <p class="text-sm text-blue-600 font-medium mb-2">Chief Executive Officer</p>
+            <p class="text-xs text-gray-600 leading-relaxed">20+ years of banking experience with expertise in digital transformation and customer-centric solutions.</p>
+           </div>
+          </div>
+
+          <!-- CFO -->
+          <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+           <div class="h-32 bg-gradient-to-br from-emerald-400 to-emerald-600"></div>
+           <div class="p-4 text-center">
+            <img src="image2.png" alt="Vijay Sir" class="w-20 h-20 rounded-full mx-auto -mt-10 mb-3 border-4 border-white object-cover">
+            <h3 class="font-bold text-gray-900 text-lg">Vijay Sir</h3>
+            <p class="text-sm text-emerald-600 font-medium mb-2">Chief Financial Officer</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Former finance head with proven track record in financial management and strategic planning.</p>
+           </div>
+          </div>
+
+          <!-- CTO -->
+          <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+           <div class="h-32 bg-gradient-to-br from-purple-400 to-purple-600"></div>
+           <div class="p-4 text-center">
+            <div class="w-20 h-20 rounded-full mx-auto -mt-10 mb-3 border-4 border-white bg-white flex items-center justify-center text-4xl">
+             👨‍💼
+            </div>
+            <h3 class="font-bold text-gray-900 text-lg">Nana Sir</h3>
+            <p class="text-sm text-purple-600 font-medium mb-2">Chief Technology Officer</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Tech innovator with expertise in fintech, cloud computing, and cybersecurity solutions.</p>
+           </div>
+          </div>
+         </div>
+        </div>
+
+        <!-- Core Values -->
+        <div>
+         <h2 class="text-2xl font-bold text-gray-900 mb-6">Core Values</h2>
+         <div class="grid md:grid-cols-3 gap-6">
+          <div class="text-center">
+           <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+           </div>
+           <h3 class="font-bold text-gray-900 mb-2">Trust & Security</h3>
+           <p class="text-gray-600 text-sm">Your financial security is our top priority with bank-grade encryption</p>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+           </div>
+           <h3 class="font-bold text-gray-900 mb-2">Innovation</h3>
+           <p class="text-gray-600 text-sm">Constantly evolving technology for better customer experience</p>
+          </div>
+          <div class="text-center">
+           <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+           </div>
+           <h3 class="font-bold text-gray-900 mb-2">Customer Centric</h3>
+           <p class="text-gray-600 text-sm">Your satisfaction drives every decision we make</p>
+          </div>
+         </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div>
+         <h2 class="text-2xl font-bold text-gray-900 mb-4">Why Choose Apna Bank?</h2>
+         <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">24/7 customer support available in multiple languages to assist you whenever needed</span></li>
+          <li class="flex items-start gap-3">
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Multiple account types (Savings, Current, Business) tailored to your specific needs</span></li>
+          <li class="flex items-start gap-3">
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Real-time transaction tracking with detailed analytics and financial insights</span></li>
+          <li class="flex items-start gap-3">
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Seamless instant transfers between accounts with zero processing fees</span></li>
+          <li class="flex items-start gap-3">
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Advanced security features including two-factor authentication and biometric login</span></li>
+          <li class="flex items-start gap-3">
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Competitive interest rates on savings accounts and attractive loan options</span></li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </main>
+    </div><!-- Profile Page -->
+    <div id="profile-page" class="page-content hidden">
+     <main class="min-h-full bg-gray-50">
+      <div class="gradient-bg text-white py-12">
+       <div class="max-w-4xl mx-auto px-6 text-center">
+        <div id="profile-avatar" class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold text-white">
+         U
+        </div>
+        <h1 id="profile-name" class="text-3xl md:text-4xl font-bold text-white mb-2">User Name</h1>
+        <p id="profile-email" class="text-white/90">user@example.com</p>
+       </div>
+      </div>
+      <div class="max-w-4xl mx-auto px-6 py-12">
+       <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+         <h2 class="text-xl font-bold text-gray-900 mb-6">Account Information</h2>
+         <div class="space-y-5">
+          <div><label class="text-sm text-gray-600 font-medium block mb-1">Full Name</label>
+           <p id="profile-fullname" class="text-gray-900 font-medium">-</p>
+          </div>
+          <div><label class="text-sm text-gray-600 font-medium block mb-1">Email Address</label>
+           <p id="profile-email-detail" class="text-gray-900 font-medium">-</p>
+          </div>
+          <div><label class="text-sm text-gray-600 font-medium block mb-1">Phone Number</label>
+           <p id="profile-phone" class="text-gray-900 font-medium">-</p>
+          </div>
+          <div><label class="text-sm text-gray-600 font-medium block mb-1">Member Since</label>
+           <p id="profile-since" class="text-gray-900 font-medium">-</p>
+          </div>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white">
+          <label class="text-sm text-white/80 font-medium block mb-2">Total Accounts</label>
+          <p id="profile-accounts" class="text-4xl font-bold">0</p>
+         </div>
+         <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-6 text-white">
+          <label class="text-sm text-white/80 font-medium block mb-2">Total Balance</label>
+          <p id="profile-balance" class="text-4xl font-bold">₹0.00</p>
+         </div>
+         <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white">
+          <label class="text-sm text-white/80 font-medium block mb-2">Transactions</label>
+          <p id="profile-transactions" class="text-4xl font-bold">0</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <button onclick="logout()" class="px-6 py-3 bg-red-50 hover:bg-red-100 text-red-600 font-medium rounded-xl transition-colors flex items-center gap-2">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+         </svg> Logout </button>
+       </div>
+      </div>
+     </main>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-12">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+       <!-- About -->
+       <div>
+        <h3 class="font-bold text-lg mb-4">About Apna Bank</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Your trusted financial partner providing secure, innovative, and user-friendly banking solutions for individuals and businesses.</p>
+       </div>
+
+       <!-- Quick Links -->
+       <div>
+        <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+         <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Dashboard</a></li>
+         <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+         <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+         <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+        </ul>
+       </div>
+
+       <!-- Location & Contact -->
+       <div>
+        <h3 class="font-bold text-lg mb-4">Contact Information</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+         <li><strong>Address:</strong> Mumbai, India</li>
+         <li><strong>Email:</strong> support@apnabank.com</li>
+         <li><strong>Phone:</strong> +91 1234-567-890</li>
+         <li><strong>Support:</strong> 24/7 Available</li>
+        </ul>
+       </div>
+
+       <!-- Social Links -->
+       <div>
+        <h3 class="font-bold text-lg mb-4">Follow Us</h3>
+        <div class="flex gap-4">
+         <a href="#" class="w-10 h-10 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5c-.563-.074-1.6-.216-3.197-.216-3.15 0-5.303 1.926-5.303 5.405V8z"/></svg>
+         </a>
+         <a href="#" class="w-10 h-10 bg-blue-400 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 11.4 2 8.2 8.2 0 01-7.6 4.7m0-15.3a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2.25a2.25 2.25 0 100 4.5 2.25 2.25 0 000-4.5z"/></svg>
+         </a>
+         <a href="#" class="w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+         </a>
+        </div>
+       </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-700 pt-8">
+       <div class="flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">© 2024 Apna Bank. All rights reserved.</p>
+        <div class="flex gap-6 text-sm text-gray-400 mt-4 md:mt-0">
+         <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+         <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+         <a href="#" class="hover:text-white transition-colors">Security</a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </footer>
+   </div>
+   <div id="create-account-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-6">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl animate-slide-down">
+     <div class="p-6 border-b border-gray-100">
+      <h2 class="text-2xl font-bold text-gray-900">Create New Account</h2>
+     </div>
+     <form id="create-account-form" class="p-6 space-y-4">
+      <div><label for="account-holder" class="block text-sm font-medium text-gray-700 mb-2">Account Holder Name</label> <input type="text" id="account-holder" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all">
+      </div>
+      <div><label for="account-type" class="block text-sm font-medium text-gray-700 mb-2">Account Type</label> <select id="account-type" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"> <option value="checking">Checking Account</option> <option value="savings">Savings Account</option> <option value="business">Business Account</option> </select>
+      </div>
+      <div><label for="initial-deposit" class="block text-sm font-medium text-gray-700 mb-2">Initial Deposit</label> <input type="number" id="initial-deposit" min="0" step="0.01" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all" placeholder="0.00">
+      </div>
+      <div class="flex gap-3 pt-4"><button type="button" onclick="hideModal('create-account-modal')" class="flex-1 px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl transition-colors"> Cancel </button> <button type="submit" id="create-account-btn" class="flex-1 px-4 py-3 gradient-bg text-white font-medium rounded-xl hover:opacity-90 transition-all"> Create Account </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Transaction Modal -->
+   <div id="transaction-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-6">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl animate-slide-down">
+     <div class="p-6 border-b border-gray-100">
+      <h2 class="text-2xl font-bold text-gray-900">New Transaction</h2>
+     </div>
+     <form id="transaction-form" class="p-6 space-y-4">
+      <div><label for="trans-account" class="block text-sm font-medium text-gray-700 mb-2">Select Account</label> <select id="trans-account" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"> <option value="">Choose an account</option> </select>
+      </div>
+      <div><label for="trans-type" class="block text-sm font-medium text-gray-700 mb-2">Transaction Type</label> <select id="trans-type" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"> <option value="deposit">Deposit</option> <option value="withdrawal">Withdrawal</option> </select>
+      </div>
+      <div><label for="trans-amount" class="block text-sm font-medium text-gray-700 mb-2">Amount</label> <input type="number" id="trans-amount" min="0.01" step="0.01" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all" placeholder="0.00">
+      </div>
+      <div><label for="trans-description" class="block text-sm font-medium text-gray-700 mb-2">Description (Optional)</label> <input type="text" id="trans-description" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all" placeholder="Add a note">
+      </div>
+      <div class="flex gap-3 pt-4"><button type="button" onclick="hideModal('transaction-modal')" class="flex-1 px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl transition-colors"> Cancel </button> <button type="submit" id="transaction-btn" class="flex-1 px-4 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-medium rounded-xl transition-all"> Process </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Transfer Modal -->
+   <div id="transfer-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-6">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl animate-slide-down">
+     <div class="p-6 border-b border-gray-100">
+      <h2 class="text-2xl font-bold text-gray-900">Transfer Funds</h2>
+     </div>
+     <form id="transfer-form" class="p-6 space-y-4">
+      <div><label for="transfer-from" class="block text-sm font-medium text-gray-700 mb-2">From Account</label> <select id="transfer-from" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"> <option value="">Select source account</option> </select>
+      </div>
+      <div><label for="transfer-to" class="block text-sm font-medium text-gray-700 mb-2">To Account</label> <select id="transfer-to" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"> <option value="">Select destination account</option> </select>
+      </div>
+      <div><label for="transfer-amount" class="block text-sm font-medium text-gray-700 mb-2">Amount</label> <input type="number" id="transfer-amount" min="0.01" step="0.01" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all" placeholder="0.00">
+      </div>
+      <div><label for="transfer-note" class="block text-sm font-medium text-gray-700 mb-2">Note (Optional)</label> <input type="text" id="transfer-note" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all" placeholder="Add a note">
+      </div>
+      <div class="flex gap-3 pt-4"><button type="button" onclick="hideModal('transfer-modal')" class="flex-1 px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl transition-colors"> Cancel </button> <button type="submit" id="transfer-btn" class="flex-1 px-4 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-xl transition-all"> Transfer </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-6 right-6 px-6 py-4 rounded-2xl shadow-2xl transform translate-y-32 opacity-0 transition-all duration-300 z-50"></div>
+  </div>
+  <script src="script.js"></script>
+ </body>
+</html>
+     
