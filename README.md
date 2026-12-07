@@ -2,6 +2,11 @@
 
 A frontend banking simulation using HTML, CSS, JavaScript, Tailwind CSS (CDN), and browser localStorage. No real banking integration or server-side authentication is provided. Use fictional data and a demo password only.
 
+
+## Visual demonstration
+
+Recommended screenshots: registration/login and the dashboard after a simulated transaction. Use fictional account details only. Actual application screenshots are not yet included.
+
 ## Features
 
 - User registration and login
