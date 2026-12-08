@@ -29,7 +29,7 @@ A frontend banking simulation using HTML, CSS, JavaScript, Tailwind CSS (CDN), a
 
 ![Footer](screenshots/footer.webp)
 
-All balances, account records and bank statistics are illustrative demo data. Contact details in the profile screenshot are masked. The About screenshot shows the initials fallback before team photos are installed. Image files are prepared for upload into the paths above.
+All balances, account records and bank statistics are illustrative demo data. Contact details in the profile screenshot are masked. The About screenshot shows the initials fallback before team photos are installed. Image files are included in the repository.
 
 ## Demo management team
 
@@ -39,7 +39,7 @@ All balances, account records and bank statistics are illustrative demo data. Co
 | Sayyad Shoaib | Chief Financial Officer |
 | Joshi Atharv | Chief Technology Officer |
 
-The roles are fictional and do not imply actual banking qualifications or employment. Profile photos can be added under `assets/team/` using the filenames documented there; initials are displayed if images are missing.
+The roles are fictional and do not imply actual banking qualifications or employment. Original team photos are included under `assets/team/`; initials are displayed if images are missing.
 
 ## Features
 
