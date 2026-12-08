@@ -24,23 +24,23 @@
       <div class="flex gap-4 pt-4">
        <div class="glass-effect rounded-xl p-4 flex-1">
         <div class="text-3xl font-bold">
-         100%
+         Demo
         </div>
         <div class="text-sm text-white/80">
-         Secure
+         Accounts
         </div>
        </div>
        <div class="glass-effect rounded-xl p-4 flex-1">
         <div class="text-3xl font-bold">
-         24/7
+         Local
         </div>
         <div class="text-sm text-white/80">
-         Support
+         Storage
         </div>
        </div>
        <div class="glass-effect rounded-xl p-4 flex-1">
         <div class="text-3xl font-bold">
-         Fast
+         Mock
         </div>
         <div class="text-sm text-white/80">
          Transfers
@@ -89,7 +89,7 @@
         </div>
         <div>
          <h1 id="nav-bank-name" class="text-lg font-bold text-gray-900">Apna Bank</h1>
-         <p id="nav-tagline" class="text-xs text-gray-500">Your trusted financial partner</p>
+         <p id="nav-tagline" class="text-xs text-gray-500">Educational banking demo</p>
         </div>
        </div>
        <div class="flex items-center gap-4"><button onclick="showPage('dashboard')" class="nav-link px-4 py-2 text-gray-600 hover:text-blue-600 font-medium transition-colors"> Dashboard </button> <button onclick="showPage('about')" class="nav-link px-4 py-2 text-gray-600 hover:text-blue-600 font-medium transition-colors"> About </button> <button onclick="showPage('profile')" class="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">
@@ -123,7 +123,7 @@
           </svg>
          </div>
         </div>
-        <p id="total-balance" class="text-3xl font-bold text-gray-900">₹0.00</p>
+        <p id="total-balance" class="text-3xl font-bold text-gray-900 money-value">₹0.00</p>
        </div>
        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 card-3d">
         <div class="flex items-center justify-between mb-3"><span class="text-gray-600 text-sm font-medium">Transactions</span>
@@ -141,7 +141,7 @@
           </svg>
          </div>
         </div>
-        <p id="month-activity" class="text-3xl font-bold text-gray-900">₹0</p>
+        <p id="month-activity" class="text-3xl font-bold text-gray-900 money-value">₹0</p>
        </div>
       </div><!-- Quick Actions -->
       <div class="grid md:grid-cols-3 gap-4 mb-6"><button onclick="showCreateAccountModal()" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 btn-3d text-left group slide-in-left">
@@ -191,14 +191,14 @@
       <div class="gradient-bg text-white py-12">
        <div class="max-w-5xl mx-auto px-6 text-center">
         <h1 class="text-4xl md:text-5xl font-bold mb-4">About Apna Bank</h1>
-        <p class="text-xl text-white/90">Your trusted financial partner for secure and seamless banking</p>
+        <p class="text-xl text-white/90">An educational banking simulation</p>
        </div>
       </div>
       <div class="max-w-5xl mx-auto px-6 py-12">
        <div class="space-y-12">
         <div>
          <h2 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
-         <p class="text-gray-600 text-lg leading-relaxed">Apna Bank is committed to providing secure, innovative, and user-friendly banking solutions that empower individuals and businesses to achieve their financial goals. Our platform combines cutting-edge technology with personalized service to deliver excellence in every interaction.</p>
+         <p class="text-gray-600 text-lg leading-relaxed">Apna Bank is a student project demonstrating account management, simulated transactions and browser-local data storage. It is not a real financial institution.</p>
         </div>
 
         <!-- Bank Details -->
@@ -206,17 +206,17 @@
          <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6">
           <h3 class="text-lg font-bold text-gray-900 mb-4">Bank Information</h3>
           <div class="space-y-3 text-sm">
-           <div><span class="font-medium text-gray-700">Bank Name:</span> <span class="text-gray-600">Apna Bank Ltd.</span></div>
+           <div><span class="font-medium text-gray-700">Bank Name:</span> <span class="text-gray-600">Apna Bank (fictional demo)</span></div>
            <div><span class="font-medium text-gray-700">Headquarters:</span> <span class="text-gray-600">Mumbai, India</span></div>
            <div><span class="font-medium text-gray-700">Founded:</span> <span class="text-gray-600">2020</span></div>
-           <div><span class="font-medium text-gray-700">Registration No:</span> <span class="text-gray-600">AB-2020-001234</span></div>
+           <div><span class="font-medium text-gray-700">Project type:</span> <span class="text-gray-600">Academic frontend</span></div>
            <div><span class="font-medium text-gray-700">Branches:</span> <span class="text-gray-600">150+ across India</span></div>
           </div>
          </div>
 
-         <!-- Key Statistics -->
+         <!-- Illustrative sample statistics -->
          <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-gray-900 mb-4">Key Statistics</h3>
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Illustrative sample statistics</h3>
           <div class="space-y-3 text-sm">
            <div><span class="font-medium text-gray-700">Total Customers:</span> <span class="text-gray-600">5+ Million</span></div>
            <div><span class="font-medium text-gray-700">Total Assets:</span> <span class="text-gray-600">₹50,000+ Crores</span></div>
@@ -237,7 +237,7 @@
            <div class="p-4 text-center">
             <div class="relative w-20 h-20 rounded-full mx-auto -mt-14 mb-3 border-4 border-white bg-blue-100 flex items-center justify-center text-xl font-bold text-blue-700 overflow-hidden">
              <span aria-hidden="true">KW</span>
-             <img src="assets/team/krishna.webp" alt="Krishna Suresh Waghmare" class="absolute inset-0 w-full h-full object-cover" onerror="this.hidden=true">
+             <img src="assets/team/krishna.webp" alt="Krishna Suresh Waghmare" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
             </div>
             <h3 class="font-bold text-gray-900 text-lg">Krishna Suresh Waghmare</h3>
             <p class="text-sm text-blue-600 font-medium mb-2">Chief Executive Officer</p>
@@ -249,7 +249,7 @@
            <div class="p-4 text-center">
             <div class="relative w-20 h-20 rounded-full mx-auto -mt-14 mb-3 border-4 border-white bg-emerald-100 flex items-center justify-center text-xl font-bold text-emerald-700 overflow-hidden">
              <span aria-hidden="true">SS</span>
-             <img src="assets/team/shoaib.webp" alt="Sayyad Shoaib" class="absolute inset-0 w-full h-full object-cover" onerror="this.hidden=true">
+             <img src="assets/team/shoaib.webp" alt="Sayyad Shoaib" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
             </div>
             <h3 class="font-bold text-gray-900 text-lg">Sayyad Shoaib</h3>
             <p class="text-sm text-emerald-600 font-medium mb-2">Chief Financial Officer</p>
@@ -261,7 +261,7 @@
            <div class="p-4 text-center">
             <div class="relative w-20 h-20 rounded-full mx-auto -mt-14 mb-3 border-4 border-white bg-purple-100 flex items-center justify-center text-xl font-bold text-purple-700 overflow-hidden">
              <span aria-hidden="true">JA</span>
-             <img src="assets/team/atharv.webp" alt="Joshi Atharv" class="absolute inset-0 w-full h-full object-cover" onerror="this.hidden=true">
+             <img src="assets/team/atharv.webp" alt="Joshi Atharv" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
             </div>
             <h3 class="font-bold text-gray-900 text-lg">Joshi Atharv</h3>
             <p class="text-sm text-purple-600 font-medium mb-2">Chief Technology Officer</p>
@@ -280,7 +280,7 @@
             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
            </div>
            <h3 class="font-bold text-gray-900 mb-2">Trust & Security</h3>
-           <p class="text-gray-600 text-sm">Your financial security is our top priority with bank-grade encryption</p>
+           <p class="text-gray-600 text-sm">Use fictional details only. This browser-based demo is not production banking security.</p>
           </div>
           <div class="text-center">
            <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -294,7 +294,7 @@
             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
            </div>
            <h3 class="font-bold text-gray-900 mb-2">Customer Centric</h3>
-           <p class="text-gray-600 text-sm">Your satisfaction drives every decision we make</p>
+           <p class="text-gray-600 text-sm">A simple interface for exploring account workflows</p>
           </div>
          </div>
         </div>
@@ -304,17 +304,17 @@
          <h2 class="text-2xl font-bold text-gray-900 mb-4">Why Choose Apna Bank?</h2>
          <ul class="space-y-3">
           <li class="flex items-start gap-3">
-           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">24/7 customer support available in multiple languages to assist you whenever needed</span></li>
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Explore a simulated banking workflow without real money</span></li>
           <li class="flex items-start gap-3">
            <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Multiple account types (Savings, Current, Business) tailored to your specific needs</span></li>
           <li class="flex items-start gap-3">
-           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Real-time transaction tracking with detailed analytics and financial insights</span></li>
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">View simulated transaction history and account summaries</span></li>
           <li class="flex items-start gap-3">
-           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Seamless instant transfers between accounts with zero processing fees</span></li>
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Simulated transfers between locally stored accounts</span></li>
           <li class="flex items-start gap-3">
-           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Advanced security features including two-factor authentication and biometric login</span></li>
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Demo registration and login with browser-local storage</span></li>
           <li class="flex items-start gap-3">
-           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Competitive interest rates on savings accounts and attractive loan options</span></li>
+           <svg class="w-6 h-6 text-emerald-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span class="text-gray-600">Practice account creation, deposits and withdrawals</span></li>
          </ul>
         </div>
        </div>
@@ -358,7 +358,7 @@
          </div>
          <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-6 text-white">
           <label class="text-sm text-white/80 font-medium block mb-2">Total Balance</label>
-          <p id="profile-balance" class="text-4xl font-bold">₹0.00</p>
+          <p id="profile-balance" class="text-4xl font-bold money-value">₹0.00</p>
          </div>
          <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white">
           <label class="text-sm text-white/80 font-medium block mb-2">Transactions</label>
@@ -381,7 +381,7 @@
        <!-- About -->
        <div>
         <h3 class="font-bold text-lg mb-4">About Apna Bank</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">Your trusted financial partner providing secure, innovative, and user-friendly banking solutions for individuals and businesses.</p>
+        <p class="text-gray-400 text-sm leading-relaxed">A student-built banking interface for learning frontend development. No real transactions or financial services.</p>
        </div>
 
        <!-- Quick Links -->
@@ -400,9 +400,9 @@
         <h3 class="font-bold text-lg mb-4">Contact Information</h3>
         <ul class="space-y-2 text-sm text-gray-400">
          <li><strong>Address:</strong> Mumbai, India</li>
-         <li><strong>Email:</strong> support@apnabank.com</li>
-         <li><strong>Phone:</strong> +91 1234-567-890</li>
-         <li><strong>Support:</strong> 24/7 Available</li>
+         <li><strong>Email:</strong> Not a live support service</li>
+         <li><strong>Phone:</strong> Not applicable</li>
+         <li><strong>Support:</strong> Demo only</li>
         </ul>
        </div>
 

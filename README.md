@@ -5,21 +5,7 @@ A frontend banking simulation using HTML, CSS, JavaScript, Tailwind CSS (CDN), a
 
 ## Screenshots
 
-![Registration interface](screenshots/registration.webp)
-
-![Account dashboard](screenshots/dashboard.webp)
-
-| Account creation | Withdrawal | Fund transfer |
-| --- | --- | --- |
-| ![Create account](screenshots/create-account.webp) | ![Withdrawal form](screenshots/withdrawal.webp) | ![Transfer form](screenshots/fund-transfer.webp) |
-
-![Accounts and transaction history](screenshots/transaction-history.webp)
-
-| Guest profile | About page |
-| --- | --- |
-| ![Profile and statistics](screenshots/profile.webp) | ![About the demo bank](screenshots/about.webp) |
-
-All balances, bank statistics and transactions shown are illustrative, not real banking activity. Some contact and account details have been masked. The screenshots are supplied separately for upload into the paths above.
+Fresh screenshots are pending after the layout and team updates. All balances and transactions are simulated.
 
 ## Demo management team
 
@@ -55,3 +41,7 @@ Data is local to the browser origin; clearing site data removes it. LocalStorage
 ## Repository status
 
 The corrected source files are included in this repository. Authentication logic was tested in a simulated environment; full browser testing is still pending.
+
+## Layout update
+
+Long currency values wrap inside their cards instead of overflowing. The interface labels the application as an educational simulation. Fresh desktop and mobile verification is pending.

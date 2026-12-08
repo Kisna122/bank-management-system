@@ -224,3 +224,23 @@ body {
 @view-transition { 
   navigation: auto; 
 }
+
+/* Keep full demo balances readable even inside narrow dashboard cards. */
+.money-value {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(1.15rem, 1.65vw, 1.85rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#total-balance, #month-activity, #profile-balance {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#accounts-list > *, #transactions-list > * { min-width: 0; overflow-wrap: anywhere; }
+#accounts-list .flex > *, #transactions-list .flex > * { min-width: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
