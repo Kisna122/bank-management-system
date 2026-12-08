@@ -3,9 +3,19 @@
 A frontend banking simulation using HTML, CSS, JavaScript, Tailwind CSS (CDN), and browser localStorage. No real banking integration or server-side authentication is provided. Use fictional data and a demo password only.
 
 
-## Visual demonstration
+## Screenshots
 
-Recommended screenshots: registration/login and the dashboard after a simulated transaction. Use fictional account details only. Actual application screenshots are not yet included.
+Application screenshots are being prepared for the registration, dashboard, account creation, simulated transactions and transfers, profile and About page. Screenshots will be added once available. All balances and transactions are illustrative.
+
+## Demo management team
+
+| Name | Fictional demo role |
+| --- | --- |
+| Krishna Suresh Waghmare | Chief Executive Officer |
+| Sayyad Shoaib | Chief Financial Officer |
+| Joshi Atharv | Chief Technology Officer |
+
+The roles are fictional and do not imply actual banking qualifications or employment. Profile photos can be added under `assets/team/` using the filenames documented there; initials are displayed if images are missing.
 
 ## Features
 
@@ -26,7 +36,7 @@ Extract the project and open its folder in VS Code. Start Live Server, or run `p
 
 ## Limitations
 
-Data is local to the browser origin; clearing site data removes it. LocalStorage is editable by the user, so these controls are not production security. Transaction features have not been audited or fully tested. The original archive also lacks image.png and image2.png used in the About page.
+Data is local to the browser origin; clearing site data removes it. LocalStorage is editable by the user, so these controls are not production security. Transaction features have not been audited or fully tested. Management-team photos are optional; missing images fall back to initials.
 
 ## Repository status
 
